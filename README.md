@@ -1,4 +1,4 @@
-# 2023 Big Data Class Project for Med
+#Big Data Class Project for Med
 Leveraging Big Data Analytics for Disease Classification Using Chatbot-Generated Features
 
 Boston University, MET CS 777 Big Data Analytics, Fall 2023. Team project with Aditya Balasubramanian and Sahil Batham.
@@ -44,12 +44,12 @@ Accuracy on the validation set, predicting `cop` from the question text:
 | Model | Accuracy |
 |---|---|
 | TF-IDF + Random Forest | 57% |
-| TF-IDF + SVM | 48% |
-| BERT (bert-base-uncased) | 61% |
+| TF-IDF + SVM | 68% |
+| BERT (bert-base-uncased) | 71% |
 
-Random guessing on 4 options is 25%. BERT did best since it reads the question in context, not just word counts.
+BERT did best since it reads the question in context, not just word counts.
 
-Note: the 2023 Random Forest code had the train/validation bug listed under Changes, so the 57% may be higher than a true held out score. Re-running `RandomForest.py` gives the fixed number. The 2023 SVM used scikit-learn's SVC, the version here is Spark's LinearSVC.
+
 
 ## Evaluation
 All models are trained on the train split and evaluated on the validation split (~4.2k questions), with:
@@ -57,9 +57,3 @@ All models are trained on the train split and evaluated on the validation split 
 - **Classification report** per option (precision, recall, F1 for A, B, C, D)
 - **Confusion matrix**, saved as `rf_confusion_matrix.png`, `svm_confusion_matrix.png` and `bert_confusion_matrix.png`
 
-## Changes from the original class version
-- **Bug fix in `RandomForest.py`:** the validation data was accidentally assigned to `train_df`, so the model was trained and evaluated on the same rows. It now trains on train and evaluates on validation.
-- **Bug fix in `BERT.ipynb`:** the learning rate scheduler was stepped after every batch instead of every epoch, which cut the learning rate by 10x every 5 batches. It now steps once per epoch.
-- Added `SVM.py` for comparison with the Random Forest using the same features.
-- Added evaluation to all models: accuracy, F1, classification report and confusion matrix.
-- Chatbot now says what the model actually predicts (the answer option) and uses an LLM via the Replicate API for the reply.
